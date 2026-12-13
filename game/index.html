@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moonferry Tactics — Lanterns of the Drowned Court</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <div id="brand-mark" aria-hidden="true"></div>
+      <div>
+        <h1>MOONFERRY TACTICS</h1>
+        <p>Lanterns of the Drowned Court</p>
+      </div>
+    </div>
+    <div id="mission-banner">
+      <strong id="mission-name">Mission I</strong>
+      <span id="phase-label">Player Phase</span>
+      <span id="round-label">Round 1</span>
+    </div>
+    <nav id="top-actions">
+      <button id="btn-menu" type="button">Menu</button>
+      <button id="btn-help" type="button">Help (?)</button>
+      <button id="btn-sound" type="button">Sound: On</button>
+    </nav>
+  </header>
+
+  <section id="ribbon-wrap" aria-label="Turn order">
+    <span id="ribbon-title">ORDER</span>
+    <div id="ribbon"></div>
+  </section>
+
+  <main id="stage">
+    <div id="board-frame">
+      <canvas id="board" width="812" height="580" tabindex="0"
+        aria-label="Tactics board. Click a hero, then a blue tile to move, then a red enemy to attack."></canvas>
+      <div id="board-hint">Select a hero &mdash; blue tiles: move &middot; red tiles: attack range &middot; Tab: next hero &middot; E: end turn</div>
+    </div>
+
+    <aside id="panel">
+      <section class="card" id="objective-card">
+        <h2>Objective</h2>
+        <p id="objective-text"></p>
+        <p id="objective-sub"></p>
+      </section>
+
+      <section class="card" id="unit-card">
+        <div id="unit-head">
+          <div id="unit-badge">?</div>
+          <div>
+            <h2 id="unit-name">No unit selected</h2>
+            <p id="unit-class">Click a lantern-bearer to command them.</p>
+          </div>
+          <div id="unit-hp"></div>
+        </div>
+        <div id="hp-track"><div id="hp-fill"></div></div>
+        <div id="stat-grid"></div>
+        <p id="ability-text"></p>
+        <div id="action-row">
+          <button id="btn-ability" type="button">Ability (1)</button>
+          <button id="btn-wait" type="button">Wait</button>
+          <button id="btn-undo" type="button">Undo Move</button>
+        </div>
+      </section>
+
+      <section class="card hidden" id="forecast-card">
+        <h2>Combat Forecast</h2>
+        <div id="forecast-body"></div>
+        <div id="forecast-actions">
+          <button id="btn-attack" type="button">Strike!</button>
+          <button id="btn-cancel-attack" type="button">Cancel</button>
+        </div>
+      </section>
+
+      <section class="card" id="terrain-card">
+        <h2>Terrain</h2>
+        <p id="terrain-text">Hover a tile to inspect its ground.</p>
+      </section>
+
+      <section class="card" id="log-card">
+        <h2>Battle Log</h2>
+        <ol id="log"></ol>
+      </section>
+
+      <button id="btn-end" type="button">End Turn (E) &#9656;</button>
+    </aside>
+  </main>
+</div>
+
+<div id="overlay" class="hidden" role="dialog" aria-modal="true">
+  <div id="overlay-card">
+    <div id="overlay-art" aria-hidden="true"><span class="moon"></span><span class="ferry"></span></div>
+    <h2 id="overlay-title">Moonferry Tactics</h2>
+    <p id="overlay-text"></p>
+    <div id="overlay-stars"></div>
+    <div id="mission-list"></div>
+    <div id="overlay-actions"></div>
+    <p id="overlay-foot"></p>
+  </div>
+</div>
+
+<script src="src/data.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/engine.js"></script>
+<script src="src/render.js"></script>
+<script src="src/input.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
